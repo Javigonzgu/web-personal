@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javier González — IA & Marketing Digital</title>
+  <meta name="description" content="Experto en Inteligencia Artificial (automatizaciones y agentes IA) y captación de clientes en Redes Sociales. 5 años de experiencia, +1.000 clientes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #07070f;
+      --bg-2:         #0c0c18;
+      --bg-card:      rgba(255,255,255,0.035);
+      --purple:       #8b5cf6;
+      --purple-light: #a78bfa;
+      --cyan:         #22d3ee;
+      --text:         #f1f5f9;
+      --muted:        #64748b;
+      --border:       rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(139,92,246,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139,92,246,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glow blob */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -20%; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 500px;
+      background: radial-gradient(ellipse, rgba(139,92,246,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      background: rgba(7,7,15,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 1.05rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--purple), #6d28d9) !important;
+      color: white !important;
+      padding: 0.5rem 1.3rem !important;
+      border-radius: 100px !important;
+      font-weight: 600 !important;
+      transition: opacity 0.25s, transform 0.25s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ─── WRAPPER ─────────────────────────── */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    /* ─── HERO ────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      gap: 5rem;
+      padding-top: 7rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero-text { flex: 1; min-width: 0; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(139,92,246,0.1);
+      border: 1px solid rgba(139,92,246,0.25);
+      color: var(--purple-light);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 1.75rem;
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .g {
+      background: linear-gradient(135deg, var(--purple-light) 20%, var(--cyan) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-bottom: 2.75rem;
+      padding-bottom: 2.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 0.875rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-p {
+      background: linear-gradient(135deg, var(--purple), #6d28d9);
+      color: white;
+    }
+
+    .btn-p:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(139,92,246,0.35); }
+
+    .btn-s {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-s:hover { border-color: rgba(139,92,246,0.5); color: var(--purple-light); }
+
+    /* Hero photo */
+    .hero-photo {
+      flex: 0 0 360px;
+      position: relative;
+    }
+
+    .photo-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(160deg, var(--purple) 0%, var(--cyan) 50%, var(--purple) 100%);
+      border-radius: 25px;
+      z-index: 1;
+      animation: hue 6s linear infinite;
+    }
+
+    @keyframes hue {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .photo-inner {
+      position: relative;
+      z-index: 2;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .location-pill {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: rgba(7,7,15,0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ─── SECTION HEADERS ─────────────────── */
+    .label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--purple-light);
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── CARDS ───────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .card:hover {
+      border-color: rgba(139,92,246,0.25);
+      transform: translateY(-3px);
+    }
+
+    /* ─── SOBRE MÍ ────────────────────────── */
+    #sobre-mi { padding-top: 5rem; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .about-card {
+      padding: 1.75rem;
+    }
+
+    .about-card.full { grid-column: 1 / -1; }
+
+    .aico { font-size: 1.5rem; margin-bottom: 0.875rem; }
+
+    .about-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.875rem;
+    }
+
+    .tag {
+      background: rgba(139,92,246,0.1);
+      border: 1px solid rgba(139,92,246,0.2);
+      color: var(--purple-light);
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* ─── QUÉ HAGO ────────────────────────── */
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pillar {
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s;
+    }
+
+    .pillar:hover::after { transform: scaleX(1); }
+
+    .p-icon {
+      width: 54px; height: 54px;
+      background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(34,211,238,0.08));
+      border: 1px solid rgba(139,92,246,0.2);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pillar h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    .chip {
+      display: inline-block;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin: 0.2rem;
+    }
+
+    .modalities {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .mod {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .mod-icon { font-size: 1.5rem; margin-bottom: 0.625rem; }
+
+    .mod h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .mod p { font-size: 0.8rem; color: var(--muted); }
+
+    /* ─── NÚMEROS ─────────────────────────── */
+    #numeros {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 4rem 2rem;
+    }
+
+    .nums-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .num-card {
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .n {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    .nl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ─── FORMACIÓN ───────────────────────── */
+    .uni-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .uni-item {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .uni-icon {
+      width: 46px; height: 46px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .uni-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .uni-item p { font-size: 0.82rem; color: var(--muted); }
+
+    /* ─── CLIENTES ────────────────────────── */
+    .client-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.625rem;
+    }
+
+    .cl {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.25s;
+      cursor: default;
+    }
+
+    .cl:hover {
+      border-color: rgba(139,92,246,0.35);
+      color: var(--text);
+      background: rgba(139,92,246,0.07);
+    }
+
+    .cl.hi {
+      border-color: rgba(139,92,246,0.3);
+      color: var(--purple-light);
+      background: rgba(139,92,246,0.08);
+    }
+
+    /* ─── PODCAST ─────────────────────────── */
+    .pod-card {
+      background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(34,211,238,0.04));
+      border: 1px solid rgba(139,92,246,0.2);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .pod-art {
+      width: 110px; height: 110px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+    }
+
+    .pod-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .pod-card p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+      max-width: 520px;
+    }
+
+    .pod-handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* ─── CONTACTO ────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.875rem;
+    }
+
+    .contact-info > p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .clinks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .clink {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .clink:hover { color: var(--purple-light); }
+
+    .clink-ico {
+      width: 38px; height: 38px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.625rem;
+    }
+
+    .soc-btn {
+      width: 42px; height: 42px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.25s;
+    }
+
+    .soc-btn:hover {
+      border-color: rgba(139,92,246,0.4);
+      background: rgba(139,92,246,0.08);
+    }
+
+    .form-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    /* ─── FOOTER ──────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* ─── FADE IN ─────────────────────────── */
+    .fi {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fi.on {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────── */
+    @media (max-width: 860px) {
+      #hero { flex-direction: column-reverse; gap: 2.5rem; padding-top: 6rem; min-height: auto; padding-bottom: 4rem; }
+      .hero-photo { flex: none; width: 260px; margin: 0 auto; }
+      .hero-stats { gap: 1.5rem; }
+      .about-grid, .pillars, .contact-grid { grid-template-columns: 1fr; }
+      .about-card.full { grid-column: 1; }
+      .modalities { grid-template-columns: 1fr; gap: 0.75rem; }
+      .nums-inner { grid-template-columns: repeat(2, 1fr); }
+      .pod-card { flex-direction: column; text-align: center; align-items: center; }
+      .nav-links li:not(:last-child) { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stats { gap: 1.25rem; }
+      .stat-num { font-size: 1.6rem; }
+      .nums-inner { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ──────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">javigonzgu</div>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#que-hago">Qué hago</a></li>
+    <li><a href="#clientes">Clientes</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#contacto" class="nav-cta">Hablemos</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────── -->
+<div class="wrap" id="hero" style="padding-top:7rem; min-height:100vh; display:flex; align-items:center; gap:5rem;">
+  <div class="hero-text fi">
+    <div class="hero-badge"><div class="badge-dot"></div> Disponible para nuevos proyectos</div>
+    <h1>Hola, soy<br><span class="g">Javier González</span></h1>
+    <p class="hero-sub">
+      Experto en <strong>Inteligencia Artificial</strong> — automatizaciones y agentes IA — y en
+      <strong>captación de clientes</strong> en redes sociales. Con oficinas en Madrid centro, aunque he trabajado desde cualquier parte del mundo.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Años de experiencia</span>
+      </div>
+      <div>
+        <span class="stat-num" data-count="300">0</span>
+        <span class="stat-label">Clientes con IA</span>
+      </div>
+      <div>
+        <span class="stat-num" data-count="1000">0</span>
+        <span class="stat-label">Con marketing digital</span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn btn-p">Trabajemos juntos →</a>
+      <a href="#contacto" class="btn btn-s">Conóceme</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── SOBRE MÍ ───────────────────────────────── -->
+<div class="wrap" id="sobre-mi">
+  <div class="label fi">Sobre mí</div>
+  <h2 class="fi">Más que un <span class="g">consultor</span></h2>
+  <p class="sub fi">No trabajo desde un despacho fijo. Combino mi trabajo con vivir en distintos países, lo que me da una perspectiva global que pocos tienen.</p>
+
+  <div class="about-grid">
+    <div class="card about-card fi">
+      <div class="aico">🧠</div>
+      <h3>IA desde sus inicios</h3>
+      <p>Llevo 5 años trabajando con inteligencia artificial aplicada a negocios reales. Sin teoría vacía: implementaciones que generan resultados medibles desde el primer día.</p>
+    </div>
+    <div class="card about-card fi" style="transition-delay:0.1s">
+      <div class="aico">📲</div>
+      <h3>Marketing que convierte</h3>
+      <p>Más de 1.000 clientes captados a través de estrategias en redes sociales. Sé lo que funciona y lo que es ruido — porque lo he probado todo.</p>
+    </div>
+    <div class="card about-card full fi" style="transition-delay:0.15s">
+      <div class="aico">🌍</div>
+      <h3>Nómada digital — el mundo es mi oficina</h3>
+      <p>He trabajado de forma remota desde múltiples países manteniendo siempre el mismo nivel de calidad y disponibilidad. Eso me da una visión diferente, más abierta y adaptable.</p>
+      <div class="tags">
+        <span class="tag">🇹🇭 Tailandia</span>
+        <span class="tag">🇰🇭 Camboya</span>
+        <span class="tag">🇨🇷 Costa Rica</span>
+        <span class="tag">🇰🇷 Corea del Sur</span>
+        <span class="tag">🇮🇳 India</span>
+        <span class="tag">🇯🇵 Japón</span>
+        <span class="tag">🇪🇸 España</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── QUÉ HAGO ───────────────────────────────── -->
+<div class="wrap" id="que-hago">
+  <div class="label fi">Qué hago</div>
+  <h2 class="fi">Mis dos grandes <span class="g">especialidades</span></h2>
+  <p class="sub fi">Tecnología y captación, las dos palancas que realmente hacen crecer un negocio hoy.</p>
+
+  <div class="pillars">
+    <div class="card pillar fi">
+      <div class="p-icon">🤖</div>
+      <h3>Inteligencia Artificial</h3>
+      <p>Diseño e implemento automatizaciones y agentes de IA que transforman cómo trabajan las empresas. Menos tareas repetitivas, más tiempo para lo que importa y procesos que escalan solos.</p>
+      <div>
+        <span class="chip">Automatizaciones</span>
+        <span class="chip">Agentes IA</span>
+        <span class="chip">Claude</span>
+        <span class="chip">n8n / Make</span>
+        <span class="chip">Workflows</span>
+        <span class="chip">ChatGPT API</span>
+        <span class="chip">Consultoría</span>
+      </div>
+    </div>
+    <div class="card pillar fi" style="transition-delay:0.1s">
+      <div class="p-icon">📱</div>
+      <h3>Captación en RRSS</h3>
+      <p>Estrategias probadas para atraer clientes reales a través de Instagram, LinkedIn y otras plataformas. He generado más de 1.000 clientes con marketing digital para distintos negocios.</p>
+      <div>
+        <span class="chip">Captación de clientes</span>
+        <span class="chip">Paid media</span>
+        <span class="chip">Contenido orgánico</span>
+        <span class="chip">Instagram</span>
+        <span class="chip">LinkedIn</span>
+        <span class="chip">Lead generation</span>
+        <span class="chip">Funnels</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modalities">
+    <div class="card mod fi">
+      <div class="mod-icon">🔍</div>
+      <h4>Consultoría</h4>
+      <p>Analizamos tu negocio y definimos la estrategia adecuada</p>
+    </div>
+    <div class="card mod fi" style="transition-delay:0.1s">
+      <div class="mod-icon">⚙️</div>
+      <h4>Implementación</h4>
+      <p>Ponemos en marcha todo lo necesario de principio a fin</p>
+    </div>
+    <div class="card mod fi" style="transition-delay:0.2s">
+      <div class="mod-icon">📚</div>
+      <h4>Formación</h4>
+      <p>Capacito a tu equipo para que domine herramientas y estrategias</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── NÚMEROS ────────────────────────────────── -->
+<div id="numeros">
+  <div class="nums-inner">
+    <div class="card num-card fi">
+      <span class="n" data-count="300">0</span>
+      <span class="nl">Clientes captados con automatizaciones IA</span>
+    </div>
+    <div class="card num-card fi" style="transition-delay:0.08s">
+      <span class="n" data-count="1000">0</span>
+      <span class="nl">Clientes captados con marketing digital</span>
+    </div>
+    <div class="card num-card fi" style="transition-delay:0.16s">
+      <span class="n">5+</span>
+      <span class="nl">Años de experiencia en IA y marketing</span>
+    </div>
+    <div class="card num-card fi" style="transition-delay:0.24s">
+      <span class="n">👥</span>
+      <span class="nl">Equipo multidisciplinar a tu servicio</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FORMACIÓN ─────────────────────────────── -->
+<div class="wrap" id="formacion">
+  <div class="label fi">Formación internacional</div>
+  <h2 class="fi">Compartiendo conocimiento <span class="g">a nivel global</span></h2>
+  <p class="sub fi">He tenido el privilegio de formar a profesores universitarios y profesionales en instituciones de referencia internacional.</p>
+
+  <div class="uni-list">
+    <div class="card uni-item fi">
+      <div class="uni-icon">🎓</div>
+      <div>
+        <h4>Universidad Europea</h4>
+        <p>Formación en inteligencia artificial y herramientas digitales aplicadas</p>
+      </div>
+    </div>
+    <div class="card uni-item fi" style="transition-delay:0.05s">
+      <div class="uni-icon">🎓</div>
+      <div>
+        <h4>Universidad de Mondragón</h4>
+        <p>Talleres y formaciones en IA y transformación digital para equipos universitarios</p>
+      </div>
+    </div>
+    <div class="card uni-item fi" style="transition-delay:0.07s">
+      <div class="uni-icon">🎓</div>
+      <div>
+        <h4>Universidad de Costa Rica (UCR)</h4>
+        <p>Formación internacional en IA y herramientas digitales para profesores universitarios</p>
+      </div>
+    </div>
+    <div class="card uni-item fi" style="transition-delay:0.07s">
+      <div class="uni-icon">🎓</div>
+      <div>
+        <h4>UISIL</h4>
+        <p>Talleres y formaciones en automatización e inteligencia artificial aplicada</p>
+      </div>
+    </div>
+    <div class="card uni-item fi" style="transition-delay:0.14s">
+      <div class="uni-icon">🎓</div>
+      <div>
+        <h4>Victoria University</h4>
+        <p>Formación en marketing digital y captación de clientes con IA</p>
+      </div>
+    </div>
+    <div class="card uni-item fi" style="transition-delay:0.21s">
+      <div class="uni-icon">🏢</div>
+      <div>
+        <h4>Otras entidades</h4>
+        <p>Formaciones a empresas, organizaciones y equipos de distintos sectores e industrias</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CLIENTES ───────────────────────────────── -->
+<div class="wrap" id="clientes">
+  <div class="label fi">Con quién he trabajado</div>
+  <h2 class="fi">Empresas que han <span class="g">confiado en mí</span></h2>
+  <p class="sub fi">Desde grandes corporaciones hasta startups y agencias. Todo tipo de sectores, el mismo compromiso.</p>
+
+  <div class="client-wrap fi">
+    <span class="cl hi">Siemens</span>
+    <span class="cl hi">Adidas</span>
+    <span class="cl hi">Grupo Legatec</span>
+    <span class="cl hi">MQM — más que marketing</span>
+    <span class="cl">Zafitex</span>
+    <span class="cl">CENAFE</span>
+    <span class="cl">Ciudad de la Raqueta</span>
+    <span class="cl">Tecnocasa</span>
+    <span class="cl">Ficasa</span>
+    <span class="cl">All'Italiana</span>
+    <span class="cl">WIKKA</span>
+    <span class="cl">Monkeys Filmmakers</span>
+    <span class="cl">Hunger 4 Innovation</span>
+    <span class="cl">Pachanga</span>
+    <span class="cl">Brandy Be</span>
+    <span class="cl">Cooperativa Mondragón</span>
+    <span class="cl">Y muchos más...</span>
+  </div>
+</div>
+
+<!-- ─── PODCAST ───────────────────────────────── -->
+<div class="wrap" id="podcast">
+  <div class="label fi">Más allá del trabajo</div>
+  <h2 class="fi">Plan de <span class="g">Escape</span></h2>
+
+  <div class="pod-card fi">
+    <div class="pod-art">🎙️</div>
+    <div>
+      <h3>Plan de Escape</h3>
+      <p>Un podcast sobre libertad, emprendimiento, tecnología y vida nómada. Historias reales, conversaciones sin filtro y todo lo que no te cuentan sobre trabajar desde cualquier parte del mundo.</p>
+      <div class="pod-handle">📡 @plan.de.escape_podcast · Disponible en todas las plataformas</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CONTACTO ──────────────────────────────── -->
+<div class="wrap" id="contacto">
+  <div class="label fi">Contacto</div>
+  <h2 class="fi">¿Hablamos sobre <span class="g">tu proyecto</span>?</h2>
+
+  <div class="contact-grid">
+    <div class="contact-info fi">
+      <h3>Trabajemos juntos</h3>
+      <p>Si quieres automatizar tu negocio con IA, captar más clientes en redes sociales o simplemente conocer cómo podría ayudarte, escríbeme. Cada proyecto tiene su propio presupuesto personalizado.</p>
+
+      <div class="clinks">
+        <a href="tel:+34699313699" class="clink">
+          <div class="clink-ico">📞</div>
+          +34 699 313 699
+        </a>
+        <a href="mailto:javiergonzalez.novus@gmail.com" class="clink">
+          <div class="clink-ico">✉️</div>
+          javiergonzalez.novus@gmail.com
+        </a>
+      </div>
+
+      <div class="socials">
+        <a href="https://instagram.com/javigonzgu" target="_blank" rel="noopener" class="soc-btn" title="Instagram @javigonzgu">📸</a>
+        <a href="https://instagram.com/plan.de.escape_podcast" target="_blank" rel="noopener" class="soc-btn" title="Podcast Plan de Escape">🎙️</a>
+      </div>
+    </div>
+
+    <div class="fi" style="transition-delay:0.1s">
+      <div style="width:100%;min-height:611px;">
+        <iframe
+          src="https://api.leadconnectorhq.com/widget/form/iwHMN7E3ngrM8KEPe0Dg"
+          style="width:100%;height:611px;border:none;border-radius:12px"
+          id="inline-iwHMN7E3ngrM8KEPe0Dg"
+          data-layout="{'id':'INLINE'}"
+          data-trigger-type="alwaysShow"
+          data-trigger-value=""
+          data-activation-type="alwaysActivated"
+          data-activation-value=""
+          data-deactivation-type="neverDeactivate"
+          data-deactivation-value=""
+          data-form-name="Web javigonzgu"
+          data-height="611"
+          data-layout-iframe-id="inline-iwHMN7E3ngrM8KEPe0Dg"
+          data-form-id="iwHMN7E3ngrM8KEPe0Dg"
+          title="Web javigonzgu"
+        ></iframe>
+        <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ────────────────────────────────── -->
+<footer>
+  © 2025 Javier González Gutiérrez &nbsp;·&nbsp; <span class="g">javigonzgu</span>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fi').forEach(el => io.observe(el));
+
+  // Animated counters
+  function runCounter(el) {
+    const target = parseInt(el.dataset.count, 10);
+    if (!target) return;
+    let val = 0;
+    const step = target / 60;
+    const prefix = el.classList.contains('stat-num') ? '+' : '+';
+    const timer = setInterval(() => {
+      val = Math.min(val + step, target);
+      el.textContent = prefix + Math.floor(val).toLocaleString('es-ES');
+      if (val >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  const co = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        runCounter(e.target);
+        co.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+</script>
+</body>
+</html>
